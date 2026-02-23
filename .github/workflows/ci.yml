@@ -1,0 +1,14 @@
+on: [push]
+
+jobs:
+  current:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: orhun/git-cliff-action@v4.7.1
+
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: maks1ms/git-cliff-action@fix-forgejo-runner
